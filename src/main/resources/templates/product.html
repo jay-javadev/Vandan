@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <title>Products - Vandan Groundnut Oil</title>
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Explore our range of pure groundnut oil products. Available in 1L, 5L, and 15Kg packs with competitive pricing.">
+    <meta name="description" content="Explore Vandan pure groundnut oil in 5 litre and 15 kilogram family packs.">
 
     <!-- Bootstrap 5 & Icons -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
@@ -13,6 +13,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <script>(function(){try{var saved=localStorage.getItem('vandan-theme');if(saved==='dark'||(!saved&&window.matchMedia('(prefers-color-scheme: dark)').matches)){document.documentElement.dataset.theme='dark';}}catch(e){}})();</script>
+    <script defer th:src="@{/js/theme-toggle.js}"></script>
 
     <style>
         :root {
@@ -531,6 +533,7 @@
         .delay-3 { animation-delay: 0.3s; }
         .delay-4 { animation-delay: 0.4s; }
     </style>
+    <link rel="stylesheet" th:href="@{/css/site-theme.css}">
 </head>
 <body>
 
@@ -540,6 +543,9 @@
         <a class="navbar-brand" href="/">
             <i class="bi bi-droplet-half me-2"></i>Vandan Oil
         </a>
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark theme" aria-pressed="false" title="Switch theme">
+            <i class="bi bi-moon-stars-fill" aria-hidden="true"></i><span class="theme-toggle-label">Dark mode</span>
+        </button>
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent" aria-controls="navbarContent" aria-expanded="false" aria-label="Toggle navigation">
             <span class="navbar-toggler-icon"></span>
         </button>
@@ -574,9 +580,23 @@
             <h1 class="page-title animate-fade-in" th:text="${product}">Groundnut Oil</h1>
             <p class="page-subtitle animate-fade-in delay-1">100% Pure, double filtered Groundnut Oil</p>
             
-            <div class="product-image-wrapper animate-fade-in delay-2">
-                <span class="product-badge">Premium Quality</span>
-                <img src="/images/product-15kg-marble.jpg" alt="Vandan Groundnut Oil Premium Quality" class="product-image">
+            <div class="product-pack-gallery animate-fade-in delay-2">
+                <article class="product-pack-card">
+                    <img src="/images/vandan_5ltr.png" alt="Vandan 5 litre groundnut oil pack" class="product-image">
+                    <div class="product-pack-caption">
+                        <span class="product-badge">Everyday pack</span>
+                        <h2>5 Litre Pack</h2>
+                        <p>Rs. 1,200</p>
+                    </div>
+                </article>
+                <article class="product-pack-card">
+                    <img src="/images/vandan_15kg.png" alt="Vandan 15 kilogram groundnut oil pack, 16.484 litres" class="product-image">
+                    <div class="product-pack-caption">
+                        <span class="product-badge">Family pack</span>
+                        <h2>15 Kg · 16.484 Litres</h2>
+                        <p>Rs. 3,500</p>
+                    </div>
+                </article>
             </div>
 
             <div class="features-row animate-fade-in delay-3">
@@ -597,30 +617,16 @@
             </h2>
 
             <div class="price-cards">
-                <!-- 1 Litre -->
-                <div class="price-card animate-fade-in delay-1">
-                    <div class="price-icon">
-                        <i class="bi bi-droplet"></i>
-                    </div>
-                    <div class="price-size">1 Litre</div>
-                    <div class="price-detail">Perfect for trial or small families</div>
-                    <div class="price-amount"><span class="currency">&#8377;</span>220</div>
-                    <div class="price-per-unit">&#8377;220 per litre</div>
-                    <a href="/enquiry" class="btn-order">
-                        <i class="bi bi-cart-plus"></i> Order Now
-                    </a>
-                </div>
-
                 <!-- 5 Litres - Popular -->
                 <div class="price-card popular animate-fade-in delay-2">
-                    <span class="popular-badge">Best Value</span>
+<!--                    <span class="popular-badge">Best Value</span>-->
                     <div class="price-icon">
                         <i class="bi bi-droplet-fill"></i>
                     </div>
                     <div class="price-size">5 Litres</div>
-                    <div class="price-detail">Most popular choice for families</div>
-                    <div class="price-amount"><span class="currency">&#8377;</span>1,000</div>
-                    <div class="price-per-unit">&#8377;200 per litre</div>
+                    <div class="price-detail">Most popular choice for small families</div>
+                    <div class="price-amount"><span class="currency">&#8377;</span>1,200</div>
+                    <div class="price-per-unit">&#8377;240 per litre</div>
                     <a href="/enquiry" class="btn-order">
                         <i class="bi bi-cart-plus"></i> Order Now
                     </a>
@@ -633,9 +639,9 @@
                         <i class="bi bi-box-fill"></i>
                     </div>
                     <div class="price-size">15 Kgs</div>
-                    <div class="price-detail">16.484 Litres - Bulk pack (Plastic)</div>
-                    <div class="price-amount"><span class="currency">&#8377;</span>2,850</div>
-                    <div class="price-per-unit">&#8377;173 per litre</div>
+                    <div class="price-detail">16.484 Litres - Bulk pack</div>
+                    <div class="price-amount"><span class="currency">&#8377;</span>3500</div>
+                    <div class="price-per-unit">&#8377;212 per litre</div>
                     <a href="/order" class="btn-order">
                         <i class="bi bi-cart-plus"></i> Order Online
                     </a>

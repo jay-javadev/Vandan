@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <title>Order Now - Vandan Groundnut Oil</title>
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Order 100% Pure Vandan Groundnut Oil online. 15 Kg pack with home delivery across Gujarat.">
+    <meta name="description" content="Order Vandan pure groundnut oil in 5 litre and 15 kilogram packs. Home delivery available within Mehsana city.">
 
     <!-- Bootstrap 5 & Icons -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
@@ -13,6 +13,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <script>(function(){try{var saved=localStorage.getItem('vandan-theme');if(saved==='dark'||(!saved&&window.matchMedia('(prefers-color-scheme: dark)').matches)){document.documentElement.dataset.theme='dark';}}catch(e){}})();</script>
+    <script defer th:src="@{/js/theme-toggle.js}"></script>
 
     <style>
         :root {
@@ -599,6 +601,7 @@
         .delay-1 { animation-delay: 0.1s; }
         .delay-2 { animation-delay: 0.2s; }
     </style>
+    <link rel="stylesheet" th:href="@{/css/site-theme.css}">
 </head>
 <body>
 
@@ -608,6 +611,9 @@
         <a class="navbar-brand" href="/">
             <i class="bi bi-droplet-half me-2"></i>Vandan Oil
         </a>
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark theme" aria-pressed="false" title="Switch theme">
+            <i class="bi bi-moon-stars-fill" aria-hidden="true"></i><span class="theme-toggle-label">Dark mode</span>
+        </button>
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent" aria-controls="navbarContent" aria-expanded="false" aria-label="Toggle navigation">
             <span class="navbar-toggler-icon"></span>
         </button>
@@ -639,7 +645,7 @@
             <h1 class="page-title">
                 <i class="bi bi-cart-check-fill"></i> Place Your Order
             </h1>
-            <p class="page-subtitle">Order premium 15 Kg Vandan Groundnut Oil with home delivery</p>
+            <p class="page-subtitle">Choose your pack size and place an order. Home delivery is available within Mehsana city.</p>
         </div>
 
         <!-- Success Message -->
@@ -701,22 +707,22 @@
                     </h3>
 
                     <div class="form-group">
-                        <label class="form-label">Packaging Type <span class="required">*</span></label>
+                        <label class="form-label">Choose your pack <span class="required">*</span></label>
                         <div class="radio-group">
                             <div class="radio-option">
-                                <input type="radio" th:field="*{packagingType}" value="plastic" id="plastic" checked>
-                                <label for="plastic">
-                                    <i class="bi bi-box radio-icon"></i>
-                                    <span class="radio-title">Plastic Container</span>
-                                    <span class="radio-price">Rs. 2,850</span>
+                                <input type="radio" th:field="*{packagingType}" value="5l" id="pack5l">
+                                <label for="pack5l">
+                                    <i class="bi bi-droplet radio-icon"></i>
+                                    <span class="radio-title">5 Litre Pack</span>
+                                    <span class="radio-price">Rs. 1,200</span>
                                 </label>
                             </div>
                             <div class="radio-option">
-                                <input type="radio" th:field="*{packagingType}" value="tin" id="tin">
-                                <label for="tin">
-                                    <i class="bi bi-archive radio-icon"></i>
-                                    <span class="radio-title">Tin Container</span>
-                                    <span class="radio-price">Rs. 3,000</span>
+                                <input type="radio" th:field="*{packagingType}" value="15kg" id="pack15kg">
+                                <label for="pack15kg">
+                                    <i class="bi bi-box-seam radio-icon"></i>
+                                    <span class="radio-title">15 Kg · 16.484 Litres</span>
+                                    <span class="radio-price">Rs. 3,500</span>
                                 </label>
                             </div>
                         </div>
@@ -744,10 +750,10 @@
                 <!-- Summary Section -->
                 <div class="summary-card animate-fade-in delay-2">
                     <div class="summary-product">
-                        <img src="/images/product-15kg-front.jpg" alt="Vandan 15Kg Groundnut Oil" class="summary-image">
+                        <img src="/images/vandan_5ltr.png" alt="Vandan 5 litre groundnut oil" class="summary-image" id="summaryImage">
                         <div class="summary-details">
                             <h4>Vandan Groundnut Oil</h4>
-                            <p>15 Kg (16.484 Litres)</p>
+                            <p id="summaryPack">5 Litre Pack</p>
                             <span class="summary-badge">
                                 <i class="bi bi-check-circle-fill"></i> FSSAI Certified
                             </span>
@@ -755,12 +761,8 @@
                     </div>
 
                     <div class="summary-row">
-                        <span>Packaging</span>
-                        <span id="summaryPackaging">Plastic Container</span>
-                    </div>
-                    <div class="summary-row">
                         <span>Price per unit</span>
-                        <span id="summaryPrice">Rs. 2,850</span>
+                        <span id="summaryPrice">Rs. 1,200</span>
                     </div>
                     <div class="summary-row">
                         <span>Quantity</span>
@@ -768,7 +770,7 @@
                     </div>
                     <div class="summary-row total">
                         <span>Total</span>
-                        <span id="summaryTotal">Rs. 2,850</span>
+                        <span id="summaryTotal">Rs. 1,200</span>
                     </div>
 
                     <button type="submit" class="btn-submit">
@@ -777,7 +779,7 @@
 
                     <div class="trust-badges">
                         <span class="trust-badge"><i class="bi bi-shield-check"></i> Secure</span>
-                        <span class="trust-badge"><i class="bi bi-truck"></i> Home Delivery</span>
+                        <span class="trust-badge"><i class="bi bi-truck"></i> Mehsana delivery</span>
                         <span class="trust-badge"><i class="bi bi-award"></i> 100% Pure</span>
                     </div>
                 </div>
@@ -823,16 +825,21 @@
 <!-- Bootstrap JS -->
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 <script>
-    const pricePerPlastic = 2850;
-    const pricePerTin = 3000;
+    const packOptions = {
+        '5l': { label: '5 Litre Pack', price: 1200, image: '/images/vandan_5ltr.png' },
+        '15kg': { label: '15 Kg (16.484 Litres)', price: 3500, image: '/images/vandan_15kg.png' }
+    };
 
     function updateSummary() {
-        const packaging = document.querySelector('input[name="packagingType"]:checked').value;
-        const qty = parseInt(document.getElementById('qtyInput').value) || 1;
-        const price = packaging === 'tin' ? pricePerTin : pricePerPlastic;
+        const selectedPack = document.querySelector('input[name="packagingType"]:checked');
+        const pack = packOptions[selectedPack ? selectedPack.value : '5l'];
+        const qty = Math.min(10, Math.max(1, parseInt(document.getElementById('qtyInput').value, 10) || 1));
+        const price = pack.price;
         const total = price * qty;
 
-        document.getElementById('summaryPackaging').textContent = packaging === 'tin' ? 'Tin Container' : 'Plastic Container';
+        document.getElementById('summaryPack').textContent = pack.label;
+        document.getElementById('summaryImage').src = pack.image;
+        document.getElementById('summaryImage').alt = 'Vandan groundnut oil ' + pack.label;
         document.getElementById('summaryPrice').textContent = 'Rs. ' + price.toLocaleString();
         document.getElementById('summaryQty').textContent = qty;
         document.getElementById('summaryTotal').textContent = 'Rs. ' + total.toLocaleString();
@@ -865,7 +872,7 @@
         updateSummary();
     });
 
-    // Initial update
+    // Keep the summary in sync with the selected pack and quantity.
     updateSummary();
 </script>
 </body>

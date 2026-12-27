@@ -8,12 +8,12 @@ public class Order {
     private String city;
     private String pincode;
     private int quantity;
-    private String packagingType; // "plastic" or "tin"
+    private String packagingType; // Selected pack size: "5l" or "15kg"
     private String notes;
 
     public Order() {
         this.quantity = 1;
-        this.packagingType = "plastic";
+        this.packagingType = "5l";
     }
 
     public Order(String name, String contact, String email, String address, String city, String pincode, int quantity, String packagingType, String notes) {

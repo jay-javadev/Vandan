@@ -24,8 +24,10 @@ public class OrderController {
 
     @PostMapping("/order")
     public String submitOrder(@ModelAttribute Order order, Model model) {
-        // Calculate total price
-        int pricePerUnit = order.getPackagingType().equals("tin") ? 3000 : 2850;
+        // Calculate the listed price for the selected pack size.
+        boolean familyPack = "15kg".equals(order.getPackagingType());
+        String packDescription = familyPack ? "15 Kg (16.484 Litres)" : "5 Litre Pack";
+        int pricePerUnit = familyPack ? 3500 : 1200;
         int totalPrice = pricePerUnit * order.getQuantity();
         
         // Build email message
@@ -40,8 +42,7 @@ public class OrderController {
         emailBody.append("City: ").append(order.getCity()).append("\n");
         emailBody.append("Pincode: ").append(order.getPincode()).append("\n\n");
         emailBody.append("ORDER DETAILS:\n");
-        emailBody.append("Product: Vandan Groundnut Oil - 15 Kg\n");
-        emailBody.append("Packaging: ").append(order.getPackagingType().equals("tin") ? "Tin Container" : "Plastic Container").append("\n");
+        emailBody.append("Product: Vandan Groundnut Oil - ").append(packDescription).append("\n");
         emailBody.append("Quantity: ").append(order.getQuantity()).append(" unit(s)\n");
         emailBody.append("Price per unit: Rs. ").append(pricePerUnit).append("\n");
         emailBody.append("TOTAL: Rs. ").append(totalPrice).append("\n\n");
@@ -51,7 +52,7 @@ public class OrderController {
         
         SimpleMailMessage message = new SimpleMailMessage();
         message.setTo("jay60436@gmail.com");
-        message.setSubject("New Order from " + order.getName() + " - " + order.getQuantity() + " x 15Kg");
+        message.setSubject("New Order from " + order.getName() + " - " + order.getQuantity() + " x " + packDescription);
         message.setText(emailBody.toString());
         mailSender.send(message);
 

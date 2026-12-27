@@ -25,7 +25,7 @@ public class EnquiryController {
     @PostMapping("/enquiry")
     public String submitForm(@ModelAttribute Enquiry enquiry, Model model) {
         SimpleMailMessage message = new SimpleMailMessage();
-        message.setTo("jay60436@gmail.com");
+        message.setTo("jay60436@gmail.com", "riteshpatel12579@gmail.com", "vandanoil24@gmail.com");
         message.setSubject("New Enquiry from " + enquiry.getName());
         message.setText("Name: " + enquiry.getName() +
                 "\nContact: " + enquiry.getContact() +

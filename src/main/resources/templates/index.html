@@ -13,6 +13,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <script>(function(){try{var saved=localStorage.getItem('vandan-theme');if(saved==='dark'||(!saved&&window.matchMedia('(prefers-color-scheme: dark)').matches)){document.documentElement.dataset.theme='dark';}}catch(e){}})();</script>
+    <script defer th:src="@{/js/theme-toggle.js}"></script>
 
     <style>
         :root {
@@ -715,6 +717,7 @@
         .delay-3 { animation-delay: 0.3s; }
         .delay-4 { animation-delay: 0.4s; }
     </style>
+    <link rel="stylesheet" th:href="@{/css/site-theme.css}">
 </head>
 <body>
 
@@ -724,6 +727,9 @@
         <a class="navbar-brand" href="/">
             <i class="bi bi-droplet-half me-2"></i>Vandan Oil
         </a>
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark theme" aria-pressed="false" title="Switch theme">
+            <i class="bi bi-moon-stars-fill" aria-hidden="true"></i><span class="theme-toggle-label">Dark mode</span>
+        </button>
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent" aria-controls="navbarContent" aria-expanded="false" aria-label="Toggle navigation">
             <span class="navbar-toggler-icon"></span>
         </button>
@@ -772,7 +778,7 @@
                     <span class="feature-pill"><i class="bi bi-check-circle-fill"></i> Zero Preservatives</span>
                 </div>
 
-                <!-- 15 Kg Product Highlight -->
+                <!-- Family-size product highlight -->
                 <div class="product-highlight">
                     <div class="product-highlight-inner">
                         <div class="product-highlight-icon">
@@ -780,11 +786,11 @@
                         </div>
                         <div class="product-highlight-info">
                             <h4>15 Kg Family Pack</h4>
-                            <p>16.484 Litres | Available in Plastic &amp; Tin</p>
+                            <p>16.484 Litres | Family-size pack</p>
                         </div>
                         <div class="product-highlight-price">
-                            <div class="price">Rs. 2,850</div>
-                            <div class="unit">onwards</div>
+                            <div class="price">Rs. 3,500</div>
+                            <div class="unit">16.484 litres</div>
                         </div>
                     </div>
                 </div>
@@ -800,8 +806,8 @@
             </div>
 
             <div class="hero-image-wrapper animate-fade-in delay-2">
-                <span class="hero-image-badge"><i class="bi bi-truck me-1"></i> Home Delivery</span>
-                <img src="/images/product-15kg-front.jpg" alt="Vandan 15Kg Groundnut Oil" class="hero-image">
+                <img src="/images/vandan_15kg.png" alt="Vandan 15Kg Groundnut Oil" class="hero-image">
+                <span class="hero-image-badge"><i class="bi bi-truck me-1"></i> Home delivery in Mehsana</span>
             </div>
         </div>
     </div>
@@ -815,13 +821,12 @@
         </h2>
         <div class="gallery-grid">
             <div class="gallery-item">
-                <img src="/images/product-15kg-marble.jpg" alt="Vandan 15Kg Groundnut Oil - Front View">
+                <img src="/images/vandan_5ltr.png" alt="Vandan 5 litre groundnut oil pack">
+                <div class="gallery-caption">5 Litre Pack <span class="d-block fw-normal">Rs. 1,200</span></div>
             </div>
             <div class="gallery-item">
-                <img src="/images/product-15kg-tin.jpg" alt="Vandan 15Kg Groundnut Oil - Tin Container">
-            </div>
-            <div class="gallery-item">
-                <img src="/images/product-5ltr.jpg" alt="Vandan 5 Litre Groundnut Oil">
+                <img src="/images/vandan_15kg.png" alt="Vandan 15 kilogram groundnut oil tin, 16.484 litres">
+                <div class="gallery-caption">15 Kg Family Pack <span class="d-block fw-normal">16.484 litres · Rs. 3,500</span></div>
             </div>
         </div>
     </div>
@@ -920,9 +925,9 @@
 <!-- CTA Section -->
 <section class="section cta-section">
     <div class="container">
-        <h3 class="cta-title">Ready to Order Your 15 Kg Pack?</h3>
+        <h3 class="cta-title">Find the Right Pack for Your Kitchen</h3>
         <p style="color: var(--color-text-secondary); margin-bottom: 2rem;">
-            We offer home delivery across Gujarat. Order now and experience pure, authentic groundnut oil.
+            Choose a 5 litre or family-size pack. Home delivery is available within Mehsana city; contact us for other delivery options.
         </p>
         <a href="/order" class="btn-gold">
             <i class="bi bi-cart-check"></i> Place Your Order
